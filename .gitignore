@@ -1,0 +1,15 @@
+# Virtual environments & build artifacts
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local secrets & downloaded large voice/STT models
+.env
+models/*.onnx
+models/*.onnx.json
+*.wav
