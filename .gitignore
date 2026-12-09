@@ -13,3 +13,8 @@ __pycache__/
 models/*.onnx
 models/*.onnx.json
 *.wav
+
+# Tauri & frontend build artifacts
+desktop/node_modules/
+desktop/dist/
+desktop/src-tauri/target/

@@ -15,6 +15,7 @@ from kroos import __version__
 from kroos.brain import KroosBrain, ToolEvent
 from kroos.config import KroosConfig
 from kroos.ears import KroosEars
+from kroos.server import serve_forever
 from kroos.shortcuts import install_os_shortcut
 from kroos.tools import build_default_registry
 from kroos.voice import KroosVoice
@@ -220,6 +221,10 @@ def main(argv: list[str] | None = None) -> int:
         help="Mode default saat shortcut dibuka (default: voice)",
     )
 
+    srv_p = sub.add_parser("serve", help="Jalankan server HTTP lokal untuk Tauri Radial HUD")
+    srv_p.add_argument("--host", default="127.0.0.1", help="Host bind (default 127.0.0.1)")
+    srv_p.add_argument("--port", type=int, default=8765, help="Port HTTP lokal (default 8765)")
+
     exec_p = sub.add_parser("exec", help="Jalankan satu tool langsung tanpa LLM (untuk testing cepat)")
     exec_p.add_argument("tool_name", help="Nama tool (mis. get_system_status, check_projects, open_application)")
     exec_p.add_argument("args_json", nargs="?", default="{}", help="Argumen JSON (default '{}')")
@@ -233,6 +238,8 @@ def main(argv: list[str] | None = None) -> int:
         res = install_os_shortcut(mode=args.mode)
         console.print_json(json.dumps(res, ensure_ascii=False))
         return 0 if res.get("ok") else 1
+    if args.command == "serve":
+        return serve_forever(host=args.host, port=args.port)
     if args.command == "tools":
         registry = build_default_registry(config)
         for spec_schema in registry.schemas():

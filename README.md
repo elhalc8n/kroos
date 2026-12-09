@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/falc8n-logo.svg" width="110" alt="falc8n logo" />
+  <img src="assets/logo.png" width="120" alt="falc8n logo" />
 </p>
 
-<h1 align="center">Kroos by <code>elhalc8n</code></h1>
+<h1 align="center"><code>elhalc8n/kroos</code> — Kroos Desktop AI</h1>
 
 <p align="center">
   <strong>Asisten Desktop AI 100% Lokal &amp; Lintas Platform (Linux, Windows, macOS)</strong><br/>
@@ -128,6 +128,29 @@ Perintah di dalam sesi `chat` / `voice`:
 - `/text` — pindah ke mode teks
 - `/reset` — bersihkan riwayat percakapan
 - `/exit` — keluar dari Kroos
+
+---
+
+## Mode Aplikasi Desktop (Tauri v2 Glassy Radial HUD)
+
+Selain CLI, `elhalc8n/kroos` dilengkapi aplikasi desktop **Tauri v2** bergaya *Glassy Radial HUD* (1 Core Orb logo `falc8n` di tengah + 4 tombol melingkar: **Voice**, **Text/CLI**, **Projects & Apps**, **Settings**):
+
+### Prasyarat Linux (sekali saja)
+```bash
+sudo apt update && sudo apt install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev libssl-dev
+```
+
+### Jalankan & Build Installer Native (`.AppImage`/`.deb`, `.msi`/`.exe`, `.dmg`/`.app`)
+```bash
+cd desktop
+npm install
+
+# Jalankan mode pengembangan (otomatis menghidupkan backend `kroos serve`)
+npm run tauri:dev
+
+# Build installer native untuk OS aktif
+npm run tauri:build
+```
 
 ---
 

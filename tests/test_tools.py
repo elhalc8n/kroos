@@ -71,3 +71,13 @@ def test_projects_status_on_temp_dir(tmp_path: Path) -> None:
 def test_clean_for_speech_strips_markdown() -> None:
     raw = "Halo **Peno**, cek `app-lab` di [GitHub](https://github.com)!"
     assert _clean_for_speech(raw) == "Halo Peno, cek app-lab di GitHub!"
+
+
+def test_server_runtime_health_payload() -> None:
+    from kroos.server import KroosRuntime
+
+    rt = KroosRuntime()
+    payload = rt.health_payload()
+    assert payload["ok"] is True
+    assert "ollama" in payload
+    assert "system" in payload

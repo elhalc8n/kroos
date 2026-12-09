@@ -27,15 +27,18 @@ def _resolve_kroos_executable() -> Path:
 
 def _install_linux_shortcut(mode: str = "voice") -> dict[str, Any]:
     exe = _resolve_kroos_executable()
-    icon_path = PROJECT_ROOT / "assets" / "falc8n-logo.svg"
+    icon_path = PROJECT_ROOT / "assets" / "logo.png"
+    if not icon_path.exists():
+        icon_path = PROJECT_ROOT / "assets" / "falc8n-logo.svg"
 
     # 1. Symlink into ~/.local/bin/kroos so `kroos` works globally in terminal
     local_bin = Path.home() / ".local" / "bin"
     local_bin.mkdir(parents=True, exist_ok=True)
     bin_link = local_bin / "kroos"
-    if bin_link.is_symlink() or bin_link.exists():
-        bin_link.unlink()
-    bin_link.symlink_to(exe)
+    if not (bin_link.is_symlink() and bin_link.resolve() == exe):
+        if bin_link.is_symlink() or bin_link.exists():
+            bin_link.unlink()
+        bin_link.symlink_to(exe)
 
     # 2. Desktop entry in ~/.local/share/applications/elhalc8n-kroos.desktop
     apps_dir = Path.home() / ".local" / "share" / "applications"
@@ -78,9 +81,10 @@ def _install_macos_shortcut(mode: str = "voice") -> dict[str, Any]:
     local_bin = Path.home() / ".local" / "bin"
     local_bin.mkdir(parents=True, exist_ok=True)
     bin_link = local_bin / "kroos"
-    if bin_link.is_symlink() or bin_link.exists():
-        bin_link.unlink()
-    bin_link.symlink_to(exe)
+    if not (bin_link.is_symlink() and bin_link.resolve() == exe):
+        if bin_link.is_symlink() or bin_link.exists():
+            bin_link.unlink()
+        bin_link.symlink_to(exe)
 
     app_bundle = Path.home() / "Applications" / "Kroos.app"
     macos_dir = app_bundle / "Contents" / "MacOS"
